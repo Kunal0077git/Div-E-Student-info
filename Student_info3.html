@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PCU | Division E Student Management</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Segoe UI, Arial, sans-serif;
+        background: #f2f4f8;
+        padding: 25px;
+      }
+
+      /* HEADER */
+      .header {
+        display: flex;
+        align-items: center;
+        background: #0b2c4d;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+        background: white;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 18px;
+      }
+      .logo img {
+        width: 80%;
+      }
+      .header-text h1 {
+        font-size: 24px;
+      }
+      .header-text h3 {
+        font-size: 16px;
+        font-weight: 400;
+      }
+      .header-text p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      /* INFO */
+      .info-bar {
+        background: #fff;
+        padding: 12px 18px;
+        border-left: 5px solid #0b2c4d;
+        border-radius: 6px;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      /* CONTROLS */
+      .controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .controls input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+      }
+      .controls button {
+        padding: 10px 14px;
+        background: #0b2c4d;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .controls button:hover {
+        background: #09305a;
+      }
+
+      /* FORM */
+      .form-box {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .form-box input {
+        padding: 8px;
+        margin-right: 8px;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+      }
+      .form-box button {
+        padding: 8px 14px;
+        background: #198754;
+        color: white;
+        border: none;
+        border-radius: 5px;
+      }
+
+      /* TABLE */
+      .table-box {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+      thead {
+        background: #1f3f66;
+        color: white;
+      }
+      tbody tr:nth-child(even) {
+        background: #f9fbfd;
+      }
+      tbody tr:hover {
+        background: #eef3f9;
+      }
+
+      .action-btn {
+        padding: 5px 10px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .edit {
+        background: #ffc107;
+      }
+      .delete {
+        background: #dc3545;
+        color: white;
+      }
+
+      /* FOOTER */
+      .footer {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo">
+        <img
+          src="data:image/jpeg;base64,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"
+        />
+      </div>
+      <div class="header-text">
+        <h1>Pimpri Chinchwad University</h1>
+        <h3>School of Engineering & Technology</h3>
+        <p>Division E – Student Information System</p>
+        <p>Class Teacher – Pushpendra Dwarika Upadhyay</p>
+      </div>
+    </div>
+
+    <div class="info-bar">
+      FY B.Tech CSE | Semester II | Academic Year 2025–26
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search Student" />
+      <button onclick="sortTable()">Sort by Roll No</button>
+    </div>
+
+    <!-- ADD / EDIT FORM -->
+    <div class="form-box">
+      <input type="hidden" id="editIndex" />
+      <input type="text" id="sr" placeholder="SR No" />
+      <input type="text" id="prn" placeholder="PRN No" />
+      <input type="text" id="name" placeholder="Student Name" />
+      <input type="text" id="roll" placeholder="Roll No (E-1)" />
+      <button onclick="saveStudent()">Save Student</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-box">
+      <table id="studentTable">
+        <thead>
+          <tr>
+            <th>SR No</th>
+            <th>PRN No</th>
+            <th>Student Name</th>
+            <th>Roll No</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>SOE25201010272</td>
+            <td>Aditya Ramlakhan Yadav</td>
+            <td>E-1</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>SOE25201010003</td>
+            <td>Akash Fulchand Kadam</td>
+            <td>E-2</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>SOE25201010159</td>
+            <td> Aniket Sandip Patil</td>
+            <td>E-3</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>SOE25201010013</td>
+            <td>Arshad Hussain Khan</td>
+            <td>E-4</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>SOE2520100156</td>
+            <td> Aaryan Sunil Patil</td>
+            <td>E-5</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>SOE25201010017</td>
+            <td>Ayush Pravin Sharma</td>
+            <td>E-6</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>SOE25201010165</td>
+            <td> Bhavesh Kailas Patil</td>
+            <td>E-7</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>SOE25201010209</td>
+            <td> Devesh Padmanabh Salian</td>
+            <td>E-8</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>SOE25201010247</td>
+            <td> Diya Manish Talwar</td>
+            <td>E-9</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>SOE25201010134</td>
+            <td> Gunjan Avinash Meshram</td>
+            <td>E-10</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>SOE25201010167</td>
+            <td> Hiral Manoj Patil</td>
+            <td>E-11</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>SOE25201010168</td>
+            <td> Janhavi Anil Patil</td>
+            <td>E-12</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>SOE25201010070</td>
+            <td> Jatin Nilesh Fanse</td>
+            <td>E-13</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>SOE25201010030</td>
+            <td> Kashish Deelip Bhalerao</td>
+            <td>E-14</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td>SOE25201010270</td>
+            <td> Kiran Veershetty Warwate</td>
+            <td>E-15</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td>SOE25201010220</td>
+            <td> Krishna Raja Sharma</td>
+            <td>E-16</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td>SOE25201010217</td>
+            <td> Krushna Satish Wazulkar</td>
+            <td>E-17</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>18</td>
+            <td>SOE25201010047</td>
+            <td> Kunal Tukaram Chaudhari</td>
+            <td>E-18</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>19</td>
+            <td>SOE25201010109</td>
+            <td> Mitesh Pramod Katte</td>
+            <td>E-19</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td>SOE25201010140</td>
+            <td>Mudassir Rafique Kakar</td>
+            <td>E-20</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>21</td>
+            <td>SOE25201010037</td>
+            <td> Nakul Sandip Bhuibhar</td>
+            <td>E-21</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>22</td>
+            <td>SOE25201010256</td>
+            <td> Parth Babarao Thawari</td>
+            <td>E-22</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>23</td>
+            <td>SOE25201010095</td>
+            <td> Parth Devidas Jamdar</td>
+            <td>E-23</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>24</td>
+            <td>SOE25201010205</td>
+            <td> Pranav Prahlad Reddy</td>
+            <td>E-24</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>25</td>
+            <td>SOE25201010245</td>
+            <td> Pranav Gangadhar Sultane</td>
+            <td>E-25</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>26</td>
+            <td>SOE25201010191</td>
+            <td>Priyanshu Kumar</td>
+            <td>E-26</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>27</td>
+            <td>SOE25201010269</td>
+            <td> Komal Sunil Waghmare</td>
+            <td>E-27</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>28</td>
+            <td>SOE25201010208</td>
+            <td>Rohit Kumar</td>
+            <td>E-28</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>29</td>
+            <td>SOE25201030062</td>
+            <td> Aakash Rajendra Gore</td>
+            <td>E-29</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>30</td>
+            <td>SOE25201010052</td>
+            <td> Samiksha Sujitkumar Chikurdekar</td>
+            <td>E-30</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>31</td>
+            <td>SOE25201010103</td>
+            <td> Sanchet Sachin Kale</td>
+            <td>E-31</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>32</td>
+            <td>SOE25201030182</td>
+            <td> Harsh Vijay Yadav</td>
+            <td>E-32</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>33</td>
+            <td>SOE25201010231</td>
+            <td>Shivarth Deo Singh</td>
+            <td>E-33</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>34</td>
+            <td>SOE25201010024</td>
+            <td> Shravani Sachin Balkawade</td>
+            <td>E-34</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>35</td>
+            <td>SOE25201030177</td>
+            <td> Sarthak Rajendra Waindeshkar</td>
+            <td>E-35</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>36</td>
+            <td>SOE25201010078</td>
+            <td> Shreya Bandu Giri</td>
+            <td>E-36</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>37</td>
+            <td>SOE25201010147</td>
+            <td> Siddhant Kishor Nimase</td>
+            <td>E-37</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>38</td>
+            <td>SOE25201010094</td>
+            <td> Simran Sagar Jain</td>
+            <td>E-38</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>39</td>
+            <td>SOE25201010237</td>
+            <td>Sneha Sinha</td>
+            <td>E-39</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>40</td>
+            <td>SOE25201010234</td>
+            <td> Soham Vinod Singare</td>
+            <td>E-40</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>41</td>
+            <td>SOE25201010040</td>
+            <td> Sushant Sachin Bochare</td>
+            <td>E-41</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>42</td>
+            <td>SOE25201010111</td>
+            <td> Swara Sumant Kemnaik</td>
+            <td>E-42</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>43</td>
+            <td>SOE25201010088</td>
+            <td> Udayan Shrikant Ingole</td>
+            <td>E-43</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>44</td>
+            <td>SOE25201010057</td>
+            <td> Vaibhav Sadashiv Deshmane</td>
+            <td>E-44</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>45</td>
+            <td>SOE25201010182</td>
+            <td>Pawan Agrawal</td>
+            <td>E-45</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>46</td>
+            <td>SOE25201030076</td>
+            <td> Pranav Pradeep Kale</td>
+            <td>E-46</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>47</td>
+            <td>SOE25201010173</td>
+            <td> Nakshatra Mohan Patil</td>
+            <td>E-47</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>48</td>
+            <td>SOE25201010166</td>
+            <td> Bhavesh Mahendra Patil</td>
+            <td>E-48</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>49</td>
+            <td>SOE25201010093</td>
+            <td> Krushna Shivram Jagtap</td>
+            <td>E-49</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>50</td>
+            <td>SOE25201010225</td>
+            <td> Manya Shrinivas Shetty</td>
+            <td>E-50</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>51</td>
+            <td>SOE25201010238</td>
+            <td>Nehal Wagh</td>
+            <td>E-51</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>52</td>
+            <td>SOE25201010077</td>
+            <td> Parth Dhanaji Ghadge</td>
+            <td>E-52</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>53</td>
+            <td>SOE25201010188</td>
+            <td>Prashant Raj Singh</td>
+            <td>E-53</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>54</td>
+            <td>SOE25201010192</td>
+            <td>Priyanshu Sethiya</td>
+            <td>E-54</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>55</td>
+            <td>SOE25201010059</td>
+            <td> Sarthak Arun Deshmukh</td>
+            <td>E-55</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>56</td>
+            <td>SOE25201010106</td>
+            <td> Chaitanya Amit Kandekar</td>
+            <td>E-56</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>57</td>
+            <td>SOE25201010075</td>
+            <td> Saurabh Ravindra Gangurde</td>
+            <td>E-57</td>
+            <td>
+              <button class="action-btn edit" onclick="editStudent(this)">
+                Edit
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent(this)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">© 2025 Pimpri Chinchwad University <br>
+    ©Made by Kunal Chaudhari</div>
+
+    <script>
+      /* SEARCH */
+      document
+        .getElementById("searchInput")
+        .addEventListener("keyup", function () {
+          let val = this.value.toUpperCase();
+          document.querySelectorAll("tbody tr").forEach((r) => {
+            r.style.display = r.textContent.toUpperCase().includes(val)
+              ? ""
+              : "none";
+          });
+        });
+
+      /* SORT */
+      let asc = true;
+      function sortTable() {
+        let tbody = document.querySelector("tbody");
+        let rows = Array.from(tbody.rows);
+        rows.sort((a, b) => {
+          let x = parseInt(a.cells[3].innerText.replace("E-", ""));
+          let y = parseInt(b.cells[3].innerText.replace("E-", ""));
+          return asc ? x - y : y - x;
+        });
+        asc = !asc;
+        rows.forEach((r) => tbody.appendChild(r));
+      }
+
+      /* ADD / EDIT */
+      function saveStudent() {
+        let sr = srInput.value;
+        let prn = prnInput.value;
+        let name = nameInput.value;
+        let roll = rollInput.value;
+        let idx = editIndex.value;
+
+        if (idx === "") {
+          let row = document.getElementById("studentTable").insertRow(-1);
+          row.innerHTML = `<td>${sr}</td><td>${prn}</td><td>${name}</td><td>${roll}</td>
+        <td>
+        <button class="action-btn edit" onclick="editStudent(this)">Edit</button>
+        <button class="action-btn delete" onclick="deleteStudent(this)">Delete</button>
+        </td>`;
+        } else {
+          let row = document.querySelectorAll("tbody tr")[idx];
+          row.cells[0].innerText = sr;
+          row.cells[1].innerText = prn;
+          row.cells[2].innerText = name;
+          row.cells[3].innerText = roll;
+          editIndex.value = "";
+        }
+        srInput.value = prnInput.value = nameInput.value = rollInput.value = "";
+      }
+
+      /* EDIT */
+      function editStudent(btn) {
+        let row = btn.parentElement.parentElement;
+        editIndex.value = row.rowIndex - 1;
+        srInput.value = row.cells[0].innerText;
+        prnInput.value = row.cells[1].innerText;
+        nameInput.value = row.cells[2].innerText;
+        rollInput.value = row.cells[3].innerText;
+      }
+
+      /* DELETE */
+      function deleteStudent(btn) {
+        if (confirm("Delete this student?")) {
+          btn.parentElement.parentElement.remove();
+        }
+      }
+
+      /* INPUT SHORTCUTS */
+      const srInput = document.getElementById("sr");
+      const prnInput = document.getElementById("prn");
+      const nameInput = document.getElementById("name");
+      const rollInput = document.getElementById("roll");
+      const editIndex = document.getElementById("editIndex");
+    </script>
+  </body>
+</html>
